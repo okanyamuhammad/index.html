@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeafScan — Interface</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width:900px; margin:18px auto; padding:10px; }
+    h1 { font-size:1.4rem; margin-bottom:6px }
+    #container { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap }
+    #cameraPane { display:flex; flex-direction:column; gap:8px }
+    video { width:320px; height:240px; background:#000; border-radius:6px; object-fit:cover }
+    canvas { display:none }
+    .controls { display:flex; gap:8px }
+    button { padding:8px 12px; border-radius:6px; border:1px solid #ccc; background:#f7f7f7; cursor:pointer }
+    button[disabled] { opacity:0.6; cursor:not-allowed }
+    #resultPane { flex:1; min-width:260px }
+    .card { padding:12px; border-radius:8px; border:1px solid #eee; box-shadow:0 1px 2px rgba(0,0,0,0.03) }
+    ul { margin:6px 0 0 18px }
+    small { color:#666 }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <h1>LeafScan — Crop disease detector (demo interface)</h1>
+  <p><small>Point the camera at a leaf and press "Capture & Classify". This demo expects a TF.js model at <code>web/model/model.json</code> and label/recommendation files in the same directory.</small></p>
+
+  <div id="container">
+    <div id="cameraPane">
+      <div class="card">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" width="224" height="224"></canvas>
+        <div class="controls">
+          <button id="toggleCamera">Start Camera</button>
+          <button id="capture" disabled>Capture & Classify</button>
+        </div>
+        <div id="status"><small>Model not loaded</small></div>
+      </div>
+    </div>
+
+    <div id="resultPane">
+      <div class="card">
+        <h2 id="label">—</h2>
+        <div id="confidence"></div>
+        <div id="advice"></div>
+        <hr />
+        <div id="history"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
